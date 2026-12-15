@@ -13,7 +13,7 @@ export function renderBasket() {
     const img = document.createElement('img'); img.src='assets/apple.svg'; img.alt=''; img.draggable=false; b.append(img); source.append(b);
     b.addEventListener('pointerdown', e => {
       if (e.button !== 0 || drag) return;
-      e.preventDefault(); onAttempt?.(); b.setPointerCapture(e.pointerId);
+      e.preventDefault(); onAttempt?.('start'); b.setPointerCapture(e.pointerId);
       const ghost=img.cloneNode(); ghost.className='drag-ghost'; ghost.style.width=`${b.offsetWidth}px`; document.body.append(ghost);
       drag={button:b,ghost,id:a.id,pointer:e.pointerId}; b.classList.add('dragging'); move(e);
     });
@@ -21,10 +21,10 @@ export function renderBasket() {
     b.addEventListener('pointerup', e => {
       if (!drag || drag.pointer !== e.pointerId) return;
       const r=drop.getBoundingClientRect(); const inside=e.clientX>=r.left && e.clientX<=r.right && e.clientY>=r.top && e.clientY<=r.bottom;
-      cancelDrag(); if (inside) finish(a.id); else onAttempt?.();
+      cancelDrag(); if (inside) finish(a.id); else onAttempt?.('end');
     });
-    b.addEventListener('pointercancel', cancelDrag);
-    b.addEventListener('lostpointercapture', cancelDrag);
+    b.addEventListener('pointercancel', () => { if (drag) { cancelDrag(); onAttempt?.('end'); } });
+    b.addEventListener('lostpointercapture', () => { if (drag) { cancelDrag(); onAttempt?.('end'); } });
     // Keyboard alternative; pointer clicks alone do not collect apples.
     b.addEventListener('click', e => { if (e.detail === 0) finish(a.id); });
   });
@@ -45,5 +45,5 @@ export function basketHint() {
   if (basketComplete()) return {element:document.getElementById('tab-home'),arrow:'↑',text:'Click Home',highlight:true};
   if (drag) return {element:drop,arrow:'↑',text:'Drop the apple here',highlight:true};
   const apple=source.querySelector('.basket-apple');
-  return apple ? {element:apple,arrow:'↑',text:'Drag to the basket',highlight:true} : null;
+  return apple ? {element:apple,arrow:'↑',text:'Drag to the basket',highlight:true,dragTo:drop} : null;
 }

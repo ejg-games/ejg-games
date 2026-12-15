@@ -1,4 +1,4 @@
-import { APPLES, state, taskDone, basketComplete } from './state.js';
+import { APPLES, state, taskDone, namingComplete } from './state.js';
 export function appleImage(className, x, y) {
   const img = document.createElement('img'); img.src = 'assets/apple.svg'; img.alt = ''; img.draggable = false;
   img.className = className; img.style.left = `${x}%`; img.style.top = `${y}%`; return img;
@@ -15,24 +15,26 @@ export function renderHome() {
   [...state.collected].forEach((_, i) => basket.append(appleImage('contained-apple', ...basketPositions[i])));
   document.getElementById('home-basket').hidden = !state.collected.size;
   document.getElementById('name-form').hidden = !!state.playerName;
-  document.getElementById('home-title').textContent = state.playerName ? `${state.playerName}'s orchard` : 'My apple orchard';
-  for (const id of ['name','harvest','basket']) {
+  document.getElementById('home-title').textContent = state.orchardName || (state.playerName ? `Welcome, ${state.correctedName || state.playerName}!` : 'My apple orchard');
+  document.getElementById('orchard-sign').hidden = !namingComplete();
+  document.getElementById('sign-text').textContent = state.orchardName;
+  for (const id of ['name','harvest','basket','naming']) {
     const task = document.getElementById(`task-${id}`); const done = taskDone(id);
     task.disabled = id !== 'name' && (!state.playerName || !state.unlocked.has(id));
     task.classList.toggle('done', done); task.querySelector('.task-box').textContent = done ? '✓' : '';
     task.setAttribute('aria-label', `${task.querySelector('span').textContent}${done ? ', completed' : ''}`);
   }
-  const next = ['name','harvest','basket'].find(id => !taskDone(id));
+  const next = ['name','harvest','basket','naming'].find(id => !taskDone(id));
   document.querySelectorAll('.task').forEach(t => t.classList.toggle('current', t.id === `task-${next}`));
-  document.getElementById('home-message').textContent = !state.playerName ? 'Start with your name.' : basketComplete() ? 'All tasks complete!' : 'Choose your next task.';
-  document.getElementById('home-footer').textContent = state.playerName && basketComplete() ? 'Well done! Your apples are ready.' : 'A little orchard, one apple at a time.';
+  document.getElementById('home-message').textContent = !state.playerName ? 'Start with your name.' : namingComplete() ? 'All tasks complete!' : 'Choose your next task.';
+  document.getElementById('home-footer').textContent = state.playerName && namingComplete() ? 'Well done! Your orchard is ready.' : 'A little orchard, one apple at a time.';
 }
 export function homeHint() {
   if (!state.playerName || !document.getElementById('name-form').hidden) {
     const input = document.getElementById('player-name');
     return { element: input.value.trim() ? document.getElementById('save-name') : input, arrow: '↑', text: input.value.trim() ? 'Click OK' : 'Type your name', highlight: true };
   }
-  const next = ['harvest','basket'].find(id => !taskDone(id));
+  const next = ['harvest','basket','naming'].find(id => !taskDone(id));
   if (!next) return null;
-  return { element: document.getElementById(`tab-${next}`), arrow: '↑', text: next === 'harvest' ? 'Click Pick apples' : 'Click Fill basket', highlight: true };
+  return { element: document.getElementById(`tab-${next}`), arrow: '↑', text: ({harvest:'Click Pick apples',basket:'Click Fill basket',naming:'Click Name orchard'}[next]), highlight: true };
 }
