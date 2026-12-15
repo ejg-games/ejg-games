@@ -33,7 +33,7 @@
     </header>
     <main class="content">
       <section class="page home-page" id="home" role="tabpanel" aria-labelledby="tab-home">
-        <div class="home-intro"><h1 id="home-title">My apple orchard</h1></div>
+        <div class="home-intro"><span class="eyebrow">YOUR ORCHARD</span><h1 id="home-title">My apple orchard</h1></div>
         <div class="home-landscape">
           <div class="sun" aria-hidden="true"></div><div class="hill hill-back" aria-hidden="true"></div><div class="hill hill-front" aria-hidden="true"></div>
           <div class="orchard-scene">
@@ -50,9 +50,11 @@
               <button class="task" id="task-basket" type="button" disabled><img src="assets/basket.svg" alt=""><span>Fill the basket</span><span class="task-box" aria-hidden="true"></span></button>
               <button class="task" id="task-naming" type="button" disabled><img src="assets/sign.svg" alt=""><span>Name your orchard</span><span class="task-box" aria-hidden="true"></span></button>
             </div>
+            <p id="home-message" class="paper-message" aria-live="polite">Start with your name.</p>
             <form id="name-form" class="name-box" autocomplete="off"><img class="name-overlay-icon" src="assets/name.svg" alt=""><label for="player-name">Type your name</label><div class="name-entry"><input id="player-name" type="text" maxlength="40" placeholder="Your name" autocomplete="off" autocapitalize="off" spellcheck="false" required><button type="submit" class="primary-button" id="save-name">OK</button></div><p id="name-practice-prompt" hidden></p><p id="name-feedback" aria-live="polite" hidden></p><button id="cancel-name-practice" class="secondary-button" type="button" hidden>Done practicing</button></form>
           </div>
         </div>
+        <p class="home-footer" id="home-footer">A little orchard, one apple at a time.</p>
       </section>
       <section class="page harvest-page" id="harvest" role="tabpanel" aria-labelledby="tab-harvest" hidden>
         <div class="activity-header"><div><h1>Pick the apples</h1><p id="harvest-instruction">Click each apple. Scroll to find more.</p></div><div class="harvest-progress"><button class="secondary-button practice-stop" id="stop-harvest" type="button" hidden>Done practicing</button><span id="harvest-count">0 / 10</span><progress id="progress" max="10" value="0" aria-label="Apples picked"></progress></div></div>
