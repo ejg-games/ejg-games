@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#526748">
+  <title>Apple Orchard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/game.js"></script>
+</head>
+<body>
+  <div class="browser" id="game">
+    <header class="browser-chrome">
+      <div class="tab-strip">
+        <div class="tabs" role="tablist" aria-label="Game pages">
+          <button id="tab-home" class="tab" type="button" role="tab" aria-selected="true" aria-controls="home" tabindex="0"><span aria-hidden="true">⌂</span> Home</button>
+          <button id="tab-harvest" class="tab" type="button" role="tab" aria-selected="false" aria-controls="harvest" tabindex="-1"><img src="assets/apple.svg" alt=""> Pick apples</button>
+        </div>
+        <button id="fullscreen" class="chrome-button" type="button" title="Full screen" aria-label="Enter full screen">⛶</button>
+      </div>
+      <div class="toolbar">
+        <span class="browser-decoration" aria-hidden="true">← &nbsp; → &nbsp; ↻</span>
+        <div class="address"><span aria-hidden="true">◉</span> <span id="address">orchard.game/home</span></div>
+        <button id="reset" type="button" class="reset-button">Start over</button>
+      </div>
+    </header>
+    <main class="content">
+      <section class="page home-page" id="home" role="tabpanel" aria-labelledby="tab-home">
+        <div class="home-intro">
+          <span class="eyebrow">YOUR ORCHARD</span>
+          <h1 id="home-title">It's apple season!</h1>
+          <p id="home-message">Click the Pick apples tab.</p>
+          <div class="progress-pill"><img src="assets/apple.svg" alt=""> <span id="home-count">0 / 10 apples</span></div>
+        </div>
+        <div class="home-landscape">
+          <div class="sun" aria-hidden="true"></div>
+          <div class="hill hill-back" aria-hidden="true"></div>
+          <div class="hill hill-front" aria-hidden="true"></div>
+          <div class="home-tree" id="home-tree"><img class="tree-art" src="assets/tree.svg" alt="Apple tree"><div id="home-apples" aria-hidden="true"></div></div>
+          <div id="apple-pile" class="apple-pile" aria-hidden="true"></div>
+        </div>
+        <p class="home-footer" id="home-footer">A little orchard, one apple at a time.</p>
+      </section>
+      <section class="page harvest-page" id="harvest" role="tabpanel" aria-labelledby="tab-harvest" hidden>
+        <div class="activity-header">
+          <div><h1>Pick the apples</h1><p id="harvest-instruction">Click each apple. Scroll to find more.</p></div>
+          <div class="harvest-progress"><span id="harvest-count">0 / 10</span><progress id="progress" max="10" value="0" aria-label="Apples picked"></progress></div>
+        </div>
+        <div class="harvest-scroll" id="harvest-scroll" tabindex="0" aria-label="Apple tree. Scroll up and down to find apples.">
+          <div class="harvest-landscape">
+            <div class="harvest-tree" id="harvest-tree"><img class="tree-art" src="assets/tree.svg" alt="Tall apple tree"><div id="harvest-apples"></div></div>
+            <p class="ground-message">The bottom of the tree</p>
+          </div>
+        </div>
+      </section>
+      <div id="hint" class="hint" hidden aria-hidden="true"><span id="hint-arrow"></span><span id="hint-text"></span></div>
+      <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+</body>
+</html>
