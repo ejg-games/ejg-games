@@ -34,6 +34,8 @@ export function setupHarvest(callback, onScroll) {
 export function updateHarvest() {
   document.getElementById('harvest-count').textContent = `${state.picked.size} / ${APPLES.length}`;
   const progress = document.getElementById('progress'); progress.max = APPLES.length; progress.value = state.picked.size;
+  document.getElementById('harvest-completion').hidden = !complete();
+  document.getElementById('harvest-scroll').hidden = complete();
   document.getElementById('harvest-instruction').textContent = complete() ? 'All done! Click the Home tab.' : 'Click each apple. Scroll to find more.';
 }
 export function harvestHint() {

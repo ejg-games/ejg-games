@@ -1,31 +1,51 @@
+import { state, taskDone, save } from './state.js';
+const ids = ['home','harvest','basket'];
 export function setupTabs(onChange) {
-  const buttons = [...document.querySelectorAll('[role="tab"]')];
   let active = 'home';
-  function select(id, focus = false) {
-    const target = buttons.find(b => b.getAttribute('aria-controls') === id);
-    if (!target) return;
-    active = id;
-    for (const button of buttons) {
-      const selected = button === target;
-      button.setAttribute('aria-selected', String(selected));
-      button.tabIndex = selected ? 0 : -1;
-      document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+  const button = id => document.getElementById(`tab-${id}`);
+  const visible = id => id === 'home' || (!!state.playerName && state.unlocked.has(id) && !state.closed.has(id));
+  function sync() {
+    for (const id of ids) {
+      const b = button(id);
+      if (id !== 'home') {
+        document.getElementById(`wrap-${id}`).hidden = !visible(id);
+        const done = taskDone(id);
+        b.querySelector('.tab-check').hidden = !done;
+        b.setAttribute('aria-label', `${id === 'harvest' ? 'Pick apples' : 'Fill basket'}${done ? ', completed' : ''}`);
+        document.getElementById(`close-${id}`).hidden = !done;
+      }
+      b.setAttribute('aria-selected', String(id === active));
+      b.tabIndex = id === active ? 0 : -1;
+      document.getElementById(id).hidden = id !== active;
     }
-    document.getElementById('address').textContent = `orchard.game/${id === 'harvest' ? 'pick-apples' : id}`;
-    if (focus) target.focus();
-    onChange(id);
   }
-  buttons.forEach((button, i) => {
-    button.addEventListener('click', () => select(button.getAttribute('aria-controls')));
-    button.addEventListener('keydown', event => {
-      let next;
-      if (event.key === 'ArrowRight') next = (i + 1) % buttons.length;
-      else if (event.key === 'ArrowLeft') next = (i + buttons.length - 1) % buttons.length;
-      else if (event.key === 'Home') next = 0;
-      else if (event.key === 'End') next = buttons.length - 1;
+  function select(id, focus = false) {
+    if (!ids.includes(id) || !visible(id)) return;
+    active = id; sync();
+    document.getElementById('address').textContent = `orchard.game/${id === 'harvest' ? 'pick-apples' : id === 'basket' ? 'fill-basket' : id}`;
+    onChange(id); sync();
+    if (focus) button(id).focus();
+  }
+  function reopen(id) {
+    if (!state.playerName || !state.unlocked.has(id)) return;
+    state.closed.delete(id); save(); select(id, true);
+  }
+  for (const id of ids) {
+    button(id).addEventListener('click', () => select(id));
+    button(id).addEventListener('keydown', event => {
+      const open = ids.filter(visible); const i = open.indexOf(id); let next;
+      if (event.key === 'ArrowRight') next = open[(i+1)%open.length];
+      else if (event.key === 'ArrowLeft') next = open[(i+open.length-1)%open.length];
+      else if (event.key === 'Home') next = open[0];
+      else if (event.key === 'End') next = open.at(-1);
       else return;
-      event.preventDefault(); select(buttons[next].getAttribute('aria-controls'), true);
+      event.preventDefault(); select(next, true);
     });
-  });
-  return { select, get active() { return active; } };
+    if (id !== 'home') document.getElementById(`close-${id}`).addEventListener('click', () => {
+      if (!taskDone(id)) return;
+      state.closed.add(id); save();
+      if (active === id) select('home', true); else { sync(); button(active).focus(); onChange(active); }
+    });
+  }
+  return { select, sync, reopen, get active() { return active; } };
 }
