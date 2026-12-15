@@ -16,13 +16,14 @@
           <button id="tab-home" class="tab" type="button" role="tab" aria-selected="true" aria-controls="home" tabindex="0"><span aria-hidden="true">⌂</span> Home</button>
           <div class="tab-wrapper" id="wrap-harvest" hidden><button id="tab-harvest" class="tab" type="button" role="tab" aria-selected="false" aria-controls="harvest" tabindex="-1"><img src="assets/apple.svg" alt=""> Pick apples <span class="tab-check" hidden aria-hidden="true">✓</span></button><button class="tab-close" id="close-harvest" type="button" aria-label="Close Pick apples tab" hidden>×</button></div>
           <div class="tab-wrapper" id="wrap-basket" hidden><button id="tab-basket" class="tab" type="button" role="tab" aria-selected="false" aria-controls="basket" tabindex="-1"><img src="assets/basket.svg" alt=""> Fill basket <span class="tab-check" hidden aria-hidden="true">✓</span></button><button class="tab-close" id="close-basket" type="button" aria-label="Close Fill basket tab" hidden>×</button></div>
+          <div class="tab-wrapper" id="wrap-naming" hidden><button id="tab-naming" class="tab" type="button" role="tab" aria-selected="false" aria-controls="naming" tabindex="-1"><img src="assets/sign.svg" alt=""> Name orchard <span class="tab-check" hidden aria-hidden="true">✓</span></button><button class="tab-close" id="close-naming" type="button" aria-label="Close Name orchard tab" hidden>×</button></div>
         </div>
         <button id="fullscreen" class="chrome-button" type="button" title="Full screen" aria-label="Enter full screen">⛶</button>
       </div>
       <div class="toolbar">
         <span class="browser-decoration" aria-hidden="true">← &nbsp; → &nbsp; ↻</span>
         <div class="address"><span aria-hidden="true">◉</span> <span id="address">orchard.game/home</span></div>
-        <button id="reset" type="button" class="reset-button">Start over</button>
+        <button id="listen" class="audio-button" type="button" title="Hear instructions" aria-label="Hear instructions">🔊 <span>Listen</span></button><button id="sound" class="audio-button" type="button" aria-pressed="true" title="Sound effects">♪ <span>Sound on</span></button><button id="reset" type="button" class="reset-button">Start over</button>
       </div>
     </header>
     <main class="content">
@@ -32,7 +33,7 @@
           <div class="sun" aria-hidden="true"></div><div class="hill hill-back" aria-hidden="true"></div><div class="hill hill-front" aria-hidden="true"></div>
           <div class="orchard-scene">
             <div class="home-tree" id="home-tree"><img class="tree-art" src="assets/tree.svg" alt="Apple tree"><div id="home-apples" aria-hidden="true"></div></div>
-            <div id="apple-pile" class="apple-pile" aria-hidden="true"></div>
+            <div id="orchard-sign" class="orchard-sign" hidden><img src="assets/sign.svg" alt=""><span id="sign-text"></span></div><div id="apple-pile" class="apple-pile" aria-hidden="true"></div>
             <div id="home-basket" class="home-basket" hidden aria-hidden="true"><img src="assets/basket.svg" alt=""><div id="home-basket-apples"></div><img class="basket-front" src="assets/basket-front.svg" alt=""></div>
             <form id="name-form" class="name-box" autocomplete="off"><label for="player-name">Type your name</label><div class="name-entry"><input id="player-name" type="text" maxlength="40" placeholder="Your name" autocomplete="off" autocapitalize="off" spellcheck="false" required><button type="submit" class="primary-button" id="save-name">OK</button></div></form>
           </div>
@@ -42,6 +43,7 @@
               <button class="task" id="task-name" type="button"><img src="assets/name.svg" alt=""><span>Type your name</span><span class="task-box" aria-hidden="true"></span></button>
               <button class="task" id="task-harvest" type="button" disabled><img src="assets/apple.svg" alt=""><span>Pick apples</span><span class="task-box" aria-hidden="true"></span></button>
               <button class="task" id="task-basket" type="button" disabled><img src="assets/basket.svg" alt=""><span>Fill the basket</span><span class="task-box" aria-hidden="true"></span></button>
+              <button class="task" id="task-naming" type="button" disabled><img src="assets/sign.svg" alt=""><span>Name your orchard</span><span class="task-box" aria-hidden="true"></span></button>
             </div>
             <p id="home-message" class="paper-message" aria-live="polite">Start with your name.</p>
           </div>
@@ -58,6 +60,12 @@
         <div class="basket-stage" id="basket-stage"><div id="basket-source" class="basket-source" aria-label="Apples to move"></div><div id="basket-drop" class="basket-drop" aria-label="Basket"><img src="assets/basket.svg" alt="Basket"><div id="basket-contained"></div><img class="basket-front" src="assets/basket-front.svg" alt=""></div></div>
         <div class="completion" id="basket-completion" hidden><div class="big-check" aria-hidden="true">✓</div><h2>All done!</h2><p>Click the Home tab.</p></div>
       </section>
+      <section class="page naming-page" id="naming" role="tabpanel" aria-labelledby="tab-naming" hidden>
+        <div class="activity-header"><div><h1>Name your orchard</h1><p id="naming-instruction">Type your name with capital letters.</p></div><div class="harvest-progress"><span id="naming-count">0 / 2</span><progress id="naming-progress" max="2" value="0" aria-label="Naming steps"></progress></div></div>
+        <div id="naming-stage" class="naming-stage"><div class="naming-paper"><img class="sign-preview" src="assets/sign.svg" alt="Orchard sign"><form id="naming-form" autocomplete="off" novalidate><p id="naming-step" class="eyebrow">STEP 1 OF 2</p><label id="naming-label" for="naming-input">Type your name</label><div id="naming-target" class="typing-target"></div><input id="naming-input" type="text" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="naming-feedback"><p id="naming-feedback" aria-live="polite"></p><button type="submit" class="primary-button" id="naming-ok">OK</button></form><div id="keyboard-guide" class="keyboard-guide" hidden aria-hidden="true"><p id="keyboard-instruction"></p><div class="keyboard-keys" id="keyboard-keys"></div></div></div></div>
+        <div class="completion" id="naming-completion" hidden><div class="big-check" aria-hidden="true">✓</div><h2>All done!</h2><p>Click the Home tab.</p></div>
+      </section>
+      <div id="drag-demo" class="drag-demo" hidden aria-hidden="true"><div class="demo-cursor"><svg viewBox="0 0 40 48" width="40" height="48"><path d="M3 2 L4 39 L14 30 L22 45 L29 41 L21 26 L36 26 Z" fill="white" stroke="#26382b" stroke-width="2.5" stroke-linejoin="round"/></svg></div><div class="demo-apple"><img src="assets/apple.svg" alt=""></div><div class="demo-trackpad" hidden><div class="trackpad-surface"><i></i></div><strong>Click + hold + move</strong><span>Release over the basket</span></div></div>
       <div id="hint" class="hint" hidden aria-hidden="true"><span id="hint-arrow"></span><span id="hint-text"></span></div>
       <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
     </main>
