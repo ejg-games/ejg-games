@@ -14,7 +14,8 @@
       <div class="tab-strip">
         <div class="tabs" role="tablist" aria-label="Game pages">
           <button id="tab-home" class="tab" type="button" role="tab" aria-selected="true" aria-controls="home" tabindex="0"><span aria-hidden="true">⌂</span> Home</button>
-          <button id="tab-harvest" class="tab" type="button" role="tab" aria-selected="false" aria-controls="harvest" tabindex="-1"><img src="assets/apple.svg" alt=""> Pick apples</button>
+          <div class="tab-wrapper" id="wrap-harvest" hidden><button id="tab-harvest" class="tab" type="button" role="tab" aria-selected="false" aria-controls="harvest" tabindex="-1"><img src="assets/apple.svg" alt=""> Pick apples <span class="tab-check" hidden aria-hidden="true">✓</span></button><button class="tab-close" id="close-harvest" type="button" aria-label="Close Pick apples tab" hidden>×</button></div>
+          <div class="tab-wrapper" id="wrap-basket" hidden><button id="tab-basket" class="tab" type="button" role="tab" aria-selected="false" aria-controls="basket" tabindex="-1"><img src="assets/basket.svg" alt=""> Fill basket <span class="tab-check" hidden aria-hidden="true">✓</span></button><button class="tab-close" id="close-basket" type="button" aria-label="Close Fill basket tab" hidden>×</button></div>
         </div>
         <button id="fullscreen" class="chrome-button" type="button" title="Full screen" aria-label="Enter full screen">⛶</button>
       </div>
@@ -26,32 +27,36 @@
     </header>
     <main class="content">
       <section class="page home-page" id="home" role="tabpanel" aria-labelledby="tab-home">
-        <div class="home-intro">
-          <span class="eyebrow">YOUR ORCHARD</span>
-          <h1 id="home-title">It's apple season!</h1>
-          <p id="home-message">Click the Pick apples tab.</p>
-          <div class="progress-pill"><img src="assets/apple.svg" alt=""> <span id="home-count">0 / 10 apples</span></div>
-        </div>
+        <div class="home-intro"><span class="eyebrow">YOUR ORCHARD</span><h1 id="home-title">My apple orchard</h1></div>
         <div class="home-landscape">
-          <div class="sun" aria-hidden="true"></div>
-          <div class="hill hill-back" aria-hidden="true"></div>
-          <div class="hill hill-front" aria-hidden="true"></div>
-          <div class="home-tree" id="home-tree"><img class="tree-art" src="assets/tree.svg" alt="Apple tree"><div id="home-apples" aria-hidden="true"></div></div>
-          <div id="apple-pile" class="apple-pile" aria-hidden="true"></div>
+          <div class="sun" aria-hidden="true"></div><div class="hill hill-back" aria-hidden="true"></div><div class="hill hill-front" aria-hidden="true"></div>
+          <div class="orchard-scene">
+            <div class="home-tree" id="home-tree"><img class="tree-art" src="assets/tree.svg" alt="Apple tree"><div id="home-apples" aria-hidden="true"></div></div>
+            <div id="apple-pile" class="apple-pile" aria-hidden="true"></div>
+            <div id="home-basket" class="home-basket" hidden aria-hidden="true"><img src="assets/basket.svg" alt=""><div id="home-basket-apples"></div><img class="basket-front" src="assets/basket-front.svg" alt=""></div>
+            <form id="name-form" class="name-box" autocomplete="off"><label for="player-name">Type your name</label><div class="name-entry"><input id="player-name" type="text" maxlength="40" placeholder="Your name" autocomplete="off" autocapitalize="off" spellcheck="false" required><button type="submit" class="primary-button" id="save-name">OK</button></div></form>
+          </div>
+          <div class="paper" aria-labelledby="checklist-title">
+            <h2 id="checklist-title">My tasks</h2>
+            <div class="task-list">
+              <button class="task" id="task-name" type="button"><img src="assets/name.svg" alt=""><span>Type your name</span><span class="task-box" aria-hidden="true"></span></button>
+              <button class="task" id="task-harvest" type="button" disabled><img src="assets/apple.svg" alt=""><span>Pick apples</span><span class="task-box" aria-hidden="true"></span></button>
+              <button class="task" id="task-basket" type="button" disabled><img src="assets/basket.svg" alt=""><span>Fill the basket</span><span class="task-box" aria-hidden="true"></span></button>
+            </div>
+            <p id="home-message" class="paper-message" aria-live="polite">Start with your name.</p>
+          </div>
         </div>
         <p class="home-footer" id="home-footer">A little orchard, one apple at a time.</p>
       </section>
       <section class="page harvest-page" id="harvest" role="tabpanel" aria-labelledby="tab-harvest" hidden>
-        <div class="activity-header">
-          <div><h1>Pick the apples</h1><p id="harvest-instruction">Click each apple. Scroll to find more.</p></div>
-          <div class="harvest-progress"><span id="harvest-count">0 / 10</span><progress id="progress" max="10" value="0" aria-label="Apples picked"></progress></div>
-        </div>
-        <div class="harvest-scroll" id="harvest-scroll" tabindex="0" aria-label="Apple tree. Scroll up and down to find apples.">
-          <div class="harvest-landscape">
-            <div class="harvest-tree" id="harvest-tree"><img class="tree-art" src="assets/tree.svg" alt="Tall apple tree"><div id="harvest-apples"></div></div>
-            <p class="ground-message">The bottom of the tree</p>
-          </div>
-        </div>
+        <div class="activity-header"><div><h1>Pick the apples</h1><p id="harvest-instruction">Click each apple. Scroll to find more.</p></div><div class="harvest-progress"><span id="harvest-count">0 / 10</span><progress id="progress" max="10" value="0" aria-label="Apples picked"></progress></div></div>
+        <div class="harvest-scroll" id="harvest-scroll" tabindex="0" aria-label="Apple tree. Scroll up and down to find apples."><div class="harvest-landscape"><div class="harvest-tree" id="harvest-tree"><img class="tree-art" src="assets/tree.svg" alt="Tall apple tree"><div id="harvest-apples"></div></div><p class="ground-message">The bottom of the tree</p></div></div>
+        <div class="completion" id="harvest-completion" hidden><div class="big-check" aria-hidden="true">✓</div><h2>All done!</h2><p>Click the Home tab.</p></div>
+      </section>
+      <section class="page basket-page" id="basket" role="tabpanel" aria-labelledby="tab-basket" hidden>
+        <div class="activity-header"><div><h1>Fill the basket</h1><p id="basket-instruction">Drag each apple into the basket.</p></div><div class="harvest-progress"><span id="basket-count">0 / 10</span><progress id="basket-progress" max="10" value="0" aria-label="Apples in basket"></progress></div></div>
+        <div class="basket-stage" id="basket-stage"><div id="basket-source" class="basket-source" aria-label="Apples to move"></div><div id="basket-drop" class="basket-drop" aria-label="Basket"><img src="assets/basket.svg" alt="Basket"><div id="basket-contained"></div><img class="basket-front" src="assets/basket-front.svg" alt=""></div></div>
+        <div class="completion" id="basket-completion" hidden><div class="big-check" aria-hidden="true">✓</div><h2>All done!</h2><p>Click the Home tab.</p></div>
       </section>
       <div id="hint" class="hint" hidden aria-hidden="true"><span id="hint-arrow"></span><span id="hint-text"></span></div>
       <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
