@@ -90,7 +90,7 @@ progress { width: clamp(70px, 13vw, 150px); height: 12px; accent-color: #627a4c;
 .task.done .task-box { color:#287346; background:#e4eedc; border-color:#53905b; }
 .task:disabled { opacity:.56; cursor:default; }
 .task:not(:disabled):hover { background:#e9eedc; border-radius:6px; }
-.paper-message { min-height:24px; text-align:center; font-size:17px; color:#53664b; margin:17px 0 0; }
+.paper-message {display: none; min-height:24px; text-align:center; font-size:17px; color:#53664b; margin:17px 0 0; }
 .harvest-progress { min-width:130px; }
 #harvest-count,#basket-count { font-size:clamp(32px,5vw,52px); line-height:1; font-variant-numeric:tabular-nums; }
 .completion { flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; background:#e8eedb; text-align:center; padding:20px; }
