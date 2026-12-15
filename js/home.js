@@ -14,7 +14,7 @@ export function renderHome() {
   });
   [...state.collected].forEach((_, i) => basket.append(appleImage('contained-apple', ...basketPositions[i])));
   document.getElementById('home-basket').hidden = !state.collected.size;
-  document.getElementById('name-form').hidden = !!state.playerName;
+
   document.getElementById('home-title').textContent = state.orchardName || (state.playerName ? `Welcome, ${state.correctedName || state.playerName}!` : 'My apple orchard');
   document.getElementById('orchard-sign').hidden = !namingComplete();
   document.getElementById('sign-text').textContent = state.orchardName;

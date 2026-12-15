@@ -1,11 +1,11 @@
-import { APPLES, state, pick, complete } from './state.js';
+import { APPLES, activityState, pick, activityComplete } from './state.js';
 const layer = document.getElementById('harvest-apples');
 const scroll = document.getElementById('harvest-scroll');
 let onPick;
 export function renderHarvest() {
   layer.replaceChildren();
   for (const [index, apple] of APPLES.entries()) {
-    if (state.picked.has(apple.id)) continue;
+    if (activityState('harvest').picked.has(apple.id)) continue;
     const button = document.createElement('button');
     button.className = 'apple-button'; button.type = 'button';
     button.dataset.id = apple.id;
@@ -32,14 +32,14 @@ export function setupHarvest(callback, onScroll) {
   renderHarvest();
 }
 export function updateHarvest() {
-  document.getElementById('harvest-count').textContent = `${state.picked.size} / ${APPLES.length}`;
-  const progress = document.getElementById('progress'); progress.max = APPLES.length; progress.value = state.picked.size;
-  document.getElementById('harvest-completion').hidden = !complete();
-  document.getElementById('harvest-scroll').hidden = complete();
-  document.getElementById('harvest-instruction').textContent = complete() ? 'All done! Click the Home tab.' : 'Click each apple. Scroll to find more.';
+  document.getElementById('harvest-count').textContent = `${activityState('harvest').picked.size} / ${APPLES.length}`;
+  const progress = document.getElementById('progress'); progress.max = APPLES.length; progress.value = activityState('harvest').picked.size;
+  document.getElementById('harvest-completion').hidden = !activityComplete('harvest');
+  document.getElementById('harvest-scroll').hidden = activityComplete('harvest');
+  document.getElementById('harvest-instruction').textContent = activityComplete('harvest') ? 'All done! Click the Home tab.' : 'Click each apple. Scroll to find more.';
 }
 export function harvestHint() {
-  if (complete()) return { element: document.getElementById('tab-home'), arrow: '↑', text: 'Click Home', highlight: true };
+  if (activityComplete('harvest')) return { element: document.getElementById('tab-home'), arrow: '↑', text: 'Click Home', highlight: true };
   const viewport = scroll.getBoundingClientRect();
   const remaining = [...layer.querySelectorAll('.apple-button:not(.picked)')];
   const visible = remaining.find(b => { const r = b.getBoundingClientRect(); return r.top >= viewport.top && r.bottom <= viewport.bottom; });

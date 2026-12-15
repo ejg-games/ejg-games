@@ -1,4 +1,4 @@
-import { state, setCorrectedName, setOrchardName, namingComplete } from './state.js';
+import { state, activityState, practiceCorrectedName, practiceOrchardName, activityComplete } from './state.js';
 const form = document.getElementById('naming-form');
 const input = document.getElementById('naming-input');
 const feedback = document.getElementById('naming-feedback');
@@ -8,8 +8,8 @@ let onProgress, onAttempt, renderedStep = -1, renderedName = '';
 // Preserve intentional internal capitals and Unicode names. Only change initial letters.
 export function capitalizeName(name) { return name.trim().replace(/(^|[\s-])(\p{L})/gu, (_,space,letter) => space + letter.toLocaleUpperCase()); }
 function validName(name) { return /\p{L}/u.test(name) && name === capitalizeName(name); }
-function expected() { return `${state.correctedName}'s Apple Orchard`; }
-function step() { return namingComplete() ? 2 : state.correctedName ? 1 : 0; }
+function expected() { return `${activityState('naming').correctedName}'s Apple Orchard`; }
+function step() { return activityComplete('naming') ? 2 : activityState('naming').correctedName ? 1 : 0; }
 export function renderNaming(force = false) {
   const n = step();
   document.getElementById('naming-count').textContent = `${n} / 2`;
@@ -40,7 +40,7 @@ function keyboardHint() {
   guide.hidden=false;
 }
 export function namingHint() {
-  if (namingComplete()) return {element:document.getElementById('tab-home'),arrow:'↑',text:'Click Home',highlight:true};
+  if (activityComplete('naming')) return {element:document.getElementById('tab-home'),arrow:'↑',text:'Click Home',highlight:true};
   const value=input.value.trim();
   const ready=step()===0 ? validName(value) && value.toLocaleLowerCase()===state.playerName.trim().toLocaleLowerCase() : value===expected();
   if (ready) return {element:document.getElementById('naming-ok'),arrow:'↑',text:'Click OK',highlight:true};
@@ -50,15 +50,15 @@ export function setupNaming(progress, attempt) {
   onProgress=progress; onAttempt=attempt;
   input.addEventListener('input',()=>{ feedback.textContent=''; guide.hidden=true; onAttempt?.(); });
   form.addEventListener('submit',e=>{
-    e.preventDefault(); if(namingComplete()) return;
+    e.preventDefault(); if(activityComplete('naming')) return;
     const value=input.value.trim();
     if(step()===0) {
       if(!validName(value)) { feedback.textContent='Start each name with a capital letter.'; keyboardHint(); input.focus(); return; }
       if(value.toLocaleLowerCase()!==state.playerName.trim().toLocaleLowerCase() && value!==capitalizeName(state.playerName)) { feedback.textContent='Copy your name above.'; keyboardHint(); input.focus(); return; }
-      setCorrectedName(value); renderNaming(true); onProgress?.('Name capitalized. Copy the orchard name.'); input.focus();
+      practiceCorrectedName(value); renderNaming(true); onProgress?.('Name capitalized. Copy the orchard name.'); input.focus();
     } else {
       if(value!==expected()) { feedback.textContent='Make your typing match the name above.'; keyboardHint(); input.focus(); return; }
-      setOrchardName(value); renderNaming(true); onProgress?.('Orchard named. Return to Home.');
+      practiceOrchardName(value); renderNaming(true); onProgress?.('Orchard named. Return to Home.');
     }
   });
   renderNaming(true);

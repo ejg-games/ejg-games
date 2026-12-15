@@ -9,6 +9,22 @@ export const APPLES = [
 const KEY = 'apple-orchard-v2';
 const NAME_KEY = 'apple-orchard-name';
 export const state = { playerName: '', picked: new Set(), collected: new Set(), unlocked: new Set(), closed: new Set(), correctedName: '', orchardName: '' };
+// Practice is separate from saved achievements; replay never changes the orchard.
+const practices = new Map();
+export function isPracticing(id) { return practices.has(id); }
+export function activityState(id) { return practices.get(id) || state; }
+export function beginPractice(id) {
+  if (!['harvest','basket','naming'].includes(id) || !taskDone(id)) return false;
+  practices.set(id, { picked: id === 'basket' ? new Set(state.picked) : new Set(), collected: new Set(), correctedName: '', orchardName: '' });
+  return true;
+}
+export function endPractice(id) { return practices.delete(id); }
+export function activityComplete(id) {
+  const current = activityState(id);
+  return id === 'harvest' ? current.picked.size === APPLES.length : id === 'basket' ? current.collected.size === APPLES.length : !!current.orchardName;
+}
+export function practiceCorrectedName(name) { if (isPracticing('naming')) activityState('naming').correctedName = name; else setCorrectedName(name); }
+export function practiceOrchardName(name) { if (isPracticing('naming')) activityState('naming').orchardName = name; else setOrchardName(name); }
 const validIds = a => (Array.isArray(a) ? a : []).filter(id => APPLES.some(apple => apple.id === id));
 try {
   const saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
@@ -28,12 +44,14 @@ export function setCorrectedName(name) { state.correctedName = name; try { sessi
 export function setOrchardName(name) { state.orchardName = name; try { sessionStorage.setItem('apple-orchard-sign', name); } catch {} }
 export function namingComplete() { return !!state.orchardName; }
 export function pick(id) {
-  if (state.picked.has(id) || !APPLES.some(a => a.id === id)) return false;
-  state.picked.add(id); save(); return true;
+  const current = activityState('harvest');
+  if (current.picked.has(id) || !APPLES.some(a => a.id === id)) return false;
+  current.picked.add(id); if (!isPracticing('harvest')) save(); return true;
 }
 export function collect(id) {
-  if (!state.picked.has(id) || state.collected.has(id)) return false;
-  state.collected.add(id); save(); return true;
+  const current = activityState('basket');
+  if (!current.picked.has(id) || current.collected.has(id)) return false;
+  current.collected.add(id); if (!isPracticing('basket')) save(); return true;
 }
 export function complete() { return state.picked.size === APPLES.length; }
 export function basketComplete() { return state.collected.size === APPLES.length; }
@@ -46,4 +64,4 @@ export function unlockOnHome() {
   if (basketComplete()) state.unlocked.add('naming');
   save();
 }
-export function reset() { state.picked.clear(); state.collected.clear(); state.unlocked.clear(); state.closed.clear(); setName(''); save(); }
+export function reset() { practices.clear(); state.picked.clear(); state.collected.clear(); state.unlocked.clear(); state.closed.clear(); setName(''); save(); }

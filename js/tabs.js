@@ -1,4 +1,4 @@
-import { state, taskDone, save } from './state.js';
+import { state, taskDone, save, isPracticing } from './state.js';
 const ids = ['home','harvest','basket','naming'];
 export function setupTabs(onChange) {
   let active = 'home';
@@ -11,7 +11,8 @@ export function setupTabs(onChange) {
         document.getElementById(`wrap-${id}`).hidden = !visible(id);
         const done = taskDone(id);
         b.querySelector('.tab-check').hidden = !done;
-        b.setAttribute('aria-label', `${({harvest:'Pick apples',basket:'Fill basket',naming:'Name orchard'}[id])}${done ? ', completed' : ''}`);
+        b.classList.toggle('practicing', isPracticing(id));
+        b.setAttribute('aria-label', `${({harvest:'Pick apples',basket:'Fill basket',naming:'Name orchard'}[id])}${done ? ', completed' : ''}${isPracticing(id) ? ', practicing again' : ''}`);
         document.getElementById(`close-${id}`).hidden = !done;
       }
       b.setAttribute('aria-selected', String(id === active));
