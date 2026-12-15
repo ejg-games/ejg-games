@@ -9,7 +9,12 @@
   <script type="module" src="js/game.js"></script>
 </head>
 <body>
-  <div class="browser" id="game">
+  <div id="launch-screen" class="launch-screen">
+    <button id="launch" class="launch-button" type="button">Play Now</button>
+    <p id="fullscreen-message" role="status" hidden>Full screen is unavailable. Try again, or play in a window.</p>
+    <button id="windowed-play" class="secondary-button" type="button" hidden>Play in a window</button>
+  </div>
+  <div class="browser" id="game" hidden>
     <header class="browser-chrome">
       <div class="tab-strip">
         <div class="tabs" role="tablist" aria-label="Game pages">
@@ -18,7 +23,7 @@
           <div class="tab-wrapper" id="wrap-basket" hidden><button id="tab-basket" class="tab" type="button" role="tab" aria-selected="false" aria-controls="basket" tabindex="-1"><img src="assets/basket.svg" alt=""> Fill basket <span class="tab-check" hidden aria-hidden="true">✓</span></button><button class="tab-close" id="close-basket" type="button" aria-label="Close Fill basket tab" hidden>×</button></div>
           <div class="tab-wrapper" id="wrap-naming" hidden><button id="tab-naming" class="tab" type="button" role="tab" aria-selected="false" aria-controls="naming" tabindex="-1"><img src="assets/sign.svg" alt=""> Name orchard <span class="tab-check" hidden aria-hidden="true">✓</span></button><button class="tab-close" id="close-naming" type="button" aria-label="Close Name orchard tab" hidden>×</button></div>
         </div>
-        <button id="fullscreen" class="chrome-button" type="button" title="Full screen" aria-label="Enter full screen">⛶</button>
+        <div class="window-controls"><span class="window-symbol" aria-hidden="true">−</span><span class="window-symbol" aria-hidden="true">□</span><button id="fullscreen" class="window-close" type="button" title="Pause game" aria-label="Pause game and exit full screen">×</button></div>
       </div>
       <div class="toolbar">
         <span class="browser-decoration" aria-hidden="true">← &nbsp; → &nbsp; ↻</span>
@@ -35,7 +40,7 @@
             <div class="home-tree" id="home-tree"><img class="tree-art" src="assets/tree.svg" alt="Apple tree"><div id="home-apples" aria-hidden="true"></div></div>
             <div id="orchard-sign" class="orchard-sign" hidden><img src="assets/sign.svg" alt=""><span id="sign-text"></span></div><div id="apple-pile" class="apple-pile" aria-hidden="true"></div>
             <div id="home-basket" class="home-basket" hidden aria-hidden="true"><img src="assets/basket.svg" alt=""><div id="home-basket-apples"></div><img class="basket-front" src="assets/basket-front.svg" alt=""></div>
-            <form id="name-form" class="name-box" autocomplete="off"><label for="player-name">Type your name</label><div class="name-entry"><input id="player-name" type="text" maxlength="40" placeholder="Your name" autocomplete="off" autocapitalize="off" spellcheck="false" required><button type="submit" class="primary-button" id="save-name">OK</button></div></form>
+
           </div>
           <div class="paper" aria-labelledby="checklist-title">
             <h2 id="checklist-title">My tasks</h2>
@@ -46,24 +51,25 @@
               <button class="task" id="task-naming" type="button" disabled><img src="assets/sign.svg" alt=""><span>Name your orchard</span><span class="task-box" aria-hidden="true"></span></button>
             </div>
             <p id="home-message" class="paper-message" aria-live="polite">Start with your name.</p>
+            <form id="name-form" class="name-box" autocomplete="off"><img class="name-overlay-icon" src="assets/name.svg" alt=""><label for="player-name">Type your name</label><div class="name-entry"><input id="player-name" type="text" maxlength="40" placeholder="Your name" autocomplete="off" autocapitalize="off" spellcheck="false" required><button type="submit" class="primary-button" id="save-name">OK</button></div><p id="name-practice-prompt" hidden></p><p id="name-feedback" aria-live="polite" hidden></p><button id="cancel-name-practice" class="secondary-button" type="button" hidden>Done practicing</button></form>
           </div>
         </div>
         <p class="home-footer" id="home-footer">A little orchard, one apple at a time.</p>
       </section>
       <section class="page harvest-page" id="harvest" role="tabpanel" aria-labelledby="tab-harvest" hidden>
-        <div class="activity-header"><div><h1>Pick the apples</h1><p id="harvest-instruction">Click each apple. Scroll to find more.</p></div><div class="harvest-progress"><span id="harvest-count">0 / 10</span><progress id="progress" max="10" value="0" aria-label="Apples picked"></progress></div></div>
+        <div class="activity-header"><div><h1>Pick the apples</h1><p id="harvest-instruction">Click each apple. Scroll to find more.</p></div><div class="harvest-progress"><button class="secondary-button practice-stop" id="stop-harvest" type="button" hidden>Done practicing</button><span id="harvest-count">0 / 10</span><progress id="progress" max="10" value="0" aria-label="Apples picked"></progress></div></div>
         <div class="harvest-scroll" id="harvest-scroll" tabindex="0" aria-label="Apple tree. Scroll up and down to find apples."><div class="harvest-landscape"><div class="harvest-tree" id="harvest-tree"><img class="tree-art" src="assets/tree.svg" alt="Tall apple tree"><div id="harvest-apples"></div></div><p class="ground-message">The bottom of the tree</p></div></div>
-        <div class="completion" id="harvest-completion" hidden><div class="big-check" aria-hidden="true">✓</div><h2>All done!</h2><p>Click the Home tab.</p></div>
+        <div class="completion" id="harvest-completion" hidden><div class="big-check" aria-hidden="true">✓</div><h2>All done!</h2><p>Click the Home tab.</p><button class="primary-button replay-button" id="replay-harvest" type="button"><span aria-hidden="true">↻</span> Play again</button></div>
       </section>
       <section class="page basket-page" id="basket" role="tabpanel" aria-labelledby="tab-basket" hidden>
-        <div class="activity-header"><div><h1>Fill the basket</h1><p id="basket-instruction">Drag each apple into the basket.</p></div><div class="harvest-progress"><span id="basket-count">0 / 10</span><progress id="basket-progress" max="10" value="0" aria-label="Apples in basket"></progress></div></div>
+        <div class="activity-header"><div><h1>Fill the basket</h1><p id="basket-instruction">Drag each apple into the basket.</p></div><div class="harvest-progress"><button class="secondary-button practice-stop" id="stop-basket" type="button" hidden>Done practicing</button><span id="basket-count">0 / 10</span><progress id="basket-progress" max="10" value="0" aria-label="Apples in basket"></progress></div></div>
         <div class="basket-stage" id="basket-stage"><div id="basket-source" class="basket-source" aria-label="Apples to move"></div><div id="basket-drop" class="basket-drop" aria-label="Basket"><img src="assets/basket.svg" alt="Basket"><div id="basket-contained"></div><img class="basket-front" src="assets/basket-front.svg" alt=""></div></div>
-        <div class="completion" id="basket-completion" hidden><div class="big-check" aria-hidden="true">✓</div><h2>All done!</h2><p>Click the Home tab.</p></div>
+        <div class="completion" id="basket-completion" hidden><div class="big-check" aria-hidden="true">✓</div><h2>All done!</h2><p>Click the Home tab.</p><button class="primary-button replay-button" id="replay-basket" type="button"><span aria-hidden="true">↻</span> Play again</button></div>
       </section>
       <section class="page naming-page" id="naming" role="tabpanel" aria-labelledby="tab-naming" hidden>
-        <div class="activity-header"><div><h1>Name your orchard</h1><p id="naming-instruction">Type your name with capital letters.</p></div><div class="harvest-progress"><span id="naming-count">0 / 2</span><progress id="naming-progress" max="2" value="0" aria-label="Naming steps"></progress></div></div>
+        <div class="activity-header"><div><h1>Name your orchard</h1><p id="naming-instruction">Type your name with capital letters.</p></div><div class="harvest-progress"><button class="secondary-button practice-stop" id="stop-naming" type="button" hidden>Done practicing</button><span id="naming-count">0 / 2</span><progress id="naming-progress" max="2" value="0" aria-label="Naming steps"></progress></div></div>
         <div id="naming-stage" class="naming-stage"><div class="naming-paper"><img class="sign-preview" src="assets/sign.svg" alt="Orchard sign"><form id="naming-form" autocomplete="off" novalidate><p id="naming-step" class="eyebrow">STEP 1 OF 2</p><label id="naming-label" for="naming-input">Type your name</label><div id="naming-target" class="typing-target"></div><input id="naming-input" type="text" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="naming-feedback"><p id="naming-feedback" aria-live="polite"></p><button type="submit" class="primary-button" id="naming-ok">OK</button></form><div id="keyboard-guide" class="keyboard-guide" hidden aria-hidden="true"><p id="keyboard-instruction"></p><div class="keyboard-keys" id="keyboard-keys"></div></div></div></div>
-        <div class="completion" id="naming-completion" hidden><div class="big-check" aria-hidden="true">✓</div><h2>All done!</h2><p>Click the Home tab.</p></div>
+        <div class="completion" id="naming-completion" hidden><div class="big-check" aria-hidden="true">✓</div><h2>All done!</h2><p>Click the Home tab.</p><button class="primary-button replay-button" id="replay-naming" type="button"><span aria-hidden="true">↻</span> Play again</button></div>
       </section>
       <div id="drag-demo" class="drag-demo" hidden aria-hidden="true"><div class="demo-cursor"><svg viewBox="0 0 40 48" width="40" height="48"><path d="M3 2 L4 39 L14 30 L22 45 L29 41 L21 26 L36 26 Z" fill="white" stroke="#26382b" stroke-width="2.5" stroke-linejoin="round"/></svg></div><div class="demo-apple"><img src="assets/apple.svg" alt=""></div><div class="demo-trackpad" hidden><div class="trackpad-surface"><i></i></div><strong>Click + hold + move</strong><span>Release over the basket</span></div></div>
       <div id="hint" class="hint" hidden aria-hidden="true"><span id="hint-arrow"></span><span id="hint-text"></span></div>

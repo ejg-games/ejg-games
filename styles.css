@@ -162,3 +162,27 @@ progress { width: clamp(70px, 13vw, 150px); height: 12px; accent-color: #627a4c;
 @media(prefers-reduced-motion:reduce) { .drag-demo .demo-cursor,.drag-demo .demo-apple { display:none; } .trackpad-surface i { animation:none!important; } }
 .keyboard-keys .key-neighbor { background:#f6f5ec; border-color:#b6b8ac; color:#596054; }
 #tab-naming { font-size:14px; gap:6px; }
+/* v0.4: launch/resume, simulated window controls, and replay. */
+.launch-screen { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; background:#f9f4df; padding:24px; text-align:center; }
+.launch-button { background:#526e45; color:#fff; border:0; border-radius:14px; padding:22px 60px; font-size:clamp(28px,5vw,46px); font-weight:700; box-shadow:0 5px 0 #354e30; }
+.launch-button:hover { background:#42613a; }
+.window-controls { align-self:flex-start; display:flex; align-items:center; flex:none; margin-top:-8px; margin-right:-12px; color:#314331; }
+.window-symbol,.window-close { display:grid; place-items:center; width:44px; height:40px; font-size:24px; line-height:1; }
+.window-symbol { cursor:default; user-select:none; }
+.window-close { border:0; background:transparent; color:inherit; }
+.window-close:hover,.window-close:focus-visible { background:#b64a42; color:#fff; }
+.paper .name-box { top:50%; left:50%; width:min(110%,470px); padding:24px; text-align:center; z-index:4; border:2px solid #a58a55; box-shadow:0 12px 35px #3b422e55; }
+.name-overlay-icon { display:block; width:62px; height:62px; margin:0 auto 8px; }
+.paper .name-box label { font-size:clamp(26px,4vw,36px); margin:0 0 16px; }
+.paper .name-entry input { font-size:clamp(20px,3vw,27px); padding:12px; }
+.paper .name-entry .primary-button { font-size:22px; min-width:62px; }
+.paper.name-active .task-list { opacity:.32; }
+#name-practice-prompt { font-size:18px; color:#435b39; overflow-wrap:anywhere; margin:12px 0; }
+#name-feedback { font-size:16px; color:#845523; }
+.secondary-button { border:1px solid #879879; color:#405538; background:#fffdf2; border-radius:7px; padding:8px 12px; font-weight:600; }
+#cancel-name-practice { margin-top:12px; }
+.replay-button { margin-top:20px; font-size:20px; padding:12px 24px; }
+.replay-button span { font-size:24px; margin-right:5px; }
+.practice-stop { font-size:14px; white-space:nowrap; }
+.tab.practicing { box-shadow:inset 0 3px #c7a14e; }
+@media(max-width:540px) { .window-symbol,.window-close { width:30px; height:36px; font-size:19px; } .paper .name-box { width:calc(100% - 12px); padding:16px; } .practice-stop { white-space:normal; } }
