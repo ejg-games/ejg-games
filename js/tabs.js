@@ -1,5 +1,5 @@
 import { state, taskDone, save, isPracticing } from './state.js';
-const ids = ['home','harvest','basket','naming'];
+const ids = ['home','harvest','basket','naming','cooking'];
 export function setupTabs(onChange) {
   let active = 'home';
   const button = id => document.getElementById(`tab-${id}`);
@@ -12,7 +12,7 @@ export function setupTabs(onChange) {
         const done = taskDone(id);
         b.querySelector('.tab-check').hidden = !done;
         b.classList.toggle('practicing', isPracticing(id));
-        b.setAttribute('aria-label', `${({harvest:'Pick apples',basket:'Fill basket',naming:'Name orchard'}[id])}${done ? ', completed' : ''}${isPracticing(id) ? ', practicing again' : ''}`);
+        b.setAttribute('aria-label', `${({harvest:'Pick apples',basket:'Fill basket',naming:'Name orchard',cooking:'Make pie'}[id])}${done ? ', completed' : ''}${isPracticing(id) ? ', practicing again' : ''}`);
         document.getElementById(`close-${id}`).hidden = !done;
       }
       b.setAttribute('aria-selected', String(id === active));
@@ -23,7 +23,7 @@ export function setupTabs(onChange) {
   function select(id, focus = false) {
     if (!ids.includes(id) || !visible(id)) return;
     active = id; sync();
-    document.getElementById('address').textContent = `orchard.game/${id === 'harvest' ? 'pick-apples' : id === 'basket' ? 'fill-basket' : id === 'naming' ? 'name-orchard' : id}`;
+    document.getElementById('address').textContent = `orchard.game/${id === 'harvest' ? 'pick-apples' : id === 'basket' ? 'fill-basket' : id === 'naming' ? 'name-orchard' : id === 'cooking' ? 'make-pie' : id}`;
     onChange(id); sync();
     if (focus) button(id).focus();
   }

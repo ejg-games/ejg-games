@@ -1,3 +1,4 @@
+import { createCopyField, matchesCopy } from './typing.js';
 import { APPLES, state, reset, setName, unlockOnHome, activityState, activityComplete, beginPractice, endPractice, isPracticing } from './state.js';
 import { setupTabs } from './tabs.js';
 import { createHints } from './hints.js';
@@ -5,35 +6,38 @@ import { setupHarvest, renderHarvest, harvestHint, resetScroll } from './harvest
 import { renderHome, homeHint } from './home.js';
 import { setupBasket, renderBasket, basketHint, cancelDrag } from './basket.js';
 import { setupNaming, renderNaming, namingHint } from './naming.js';
+import { setupCooking, renderCooking, cookingHint, cookingInstruction, cancelCookingGesture } from './cooking.js';
 import { setupAudio, tone, stopSpeech } from './audio.js';
 const announce=document.getElementById('announcement');
 const game=document.getElementById('game'), launchScreen=document.getElementById('launch-screen');
 const nameForm=document.getElementById('name-form'), nameInput=document.getElementById('player-name');
 const namePrompt=document.getElementById('name-practice-prompt'), nameFeedback=document.getElementById('name-feedback');
 const cancelName=document.getElementById('cancel-name-practice');
-const activities=['harvest','basket','naming'];
+const activities=['harvest','basket','naming','cooking'];
 let namePractice=false;
+const nameCopy=createCopyField(nameInput);
 function showNameForm(show) {
   nameForm.hidden=!show;
   nameForm.closest('.paper').classList.toggle('name-active',show);
   nameForm.closest('.paper').querySelector('.task-list').inert=show;
   cancelName.hidden=!namePractice;
-  namePrompt.hidden=!namePractice;
-  namePrompt.textContent=namePractice ? state.playerName : '';
+  namePrompt.hidden=true;
+  nameCopy.setTarget(show && namePractice ? state.playerName : null);
   nameFeedback.hidden=true; nameFeedback.textContent=''; nameInput.setCustomValidity('');
 }
 function renderActivity(id, force=false) {
   if(id==='harvest') renderHarvest();
   if(id==='basket') renderBasket();
   if(id==='naming') renderNaming(force);
+  if(id==='cooking') renderCooking(force);
   if(activities.includes(id)) document.getElementById(`stop-${id}`).hidden=!isPracticing(id);
 }
 const tabs=setupTabs(id => {
   if (id==='home') { unlockOnHome(); renderHome(); showNameForm(!state.playerName || namePractice); }
-  if (id==='basket' || id==='naming') renderActivity(id);
-  cancelDrag(); stopSpeech(); hints.restart();
+  if (id==='basket' || id==='naming' || id==='cooking') renderActivity(id);
+  cancelDrag(); cancelCookingGesture(); stopSpeech(); hints.restart();
 });
-const hints=createHints(() => game.hidden ? null : ({home:homeHint,harvest:harvestHint,basket:basketHint,naming:namingHint}[tabs.active])(),6000);
+const hints=createHints(() => game.hidden ? null : ({home:homeHint,harvest:harvestHint,basket:basketHint,naming:namingHint,cooking:cookingHint}[tabs.active])(),6000);
 function refreshProgress(message) { renderHome(); tabs.sync(); announce.textContent=message; hints.restart(); }
 function activityProgress(id,message) {
   const done=activityComplete(id);
@@ -46,12 +50,13 @@ function activityProgress(id,message) {
 setupHarvest(() => activityProgress('harvest',activityComplete('harvest')?'All apples picked. Return to Home.':`${activityState('harvest').picked.size} of ${APPLES.length} apples picked.`),()=>hints.restart());
 setupBasket(() => activityProgress('basket',activityComplete('basket')?'Basket full. Return to Home.':`${activityState('basket').collected.size} of ${APPLES.length} apples in basket.`),phase=>phase==='start'?hints.pause():hints.restart(true));
 setupNaming(message=>activityProgress('naming',message),()=>hints.restart());
-setupAudio(()=>{ const id=tabs.active; if(id==='home') return homeHint()?.text || 'All tasks complete. Well done!'; if(id==='harvest') return document.getElementById('harvest-instruction').textContent; if(id==='basket') return activityComplete('basket')?'All done. Click Home.':'Click and hold an apple. Move it to the basket. Let go.'; return document.getElementById('naming-instruction').textContent; });
+setupCooking(message=>activityProgress('cooking',message),phase=>phase==='start'?hints.pause():hints.restart(phase==='end'));
+setupAudio(()=>{ const id=tabs.active; if(id==='home') return homeHint()?.text || 'All tasks complete. Well done!'; if(id==='harvest') return document.getElementById('harvest-instruction').textContent; if(id==='basket') return activityComplete('basket')?'All done. Click Home.':'Click and hold an apple. Move it to the basket. Let go.'; if(id==='cooking')return cookingInstruction(); return document.getElementById('naming-instruction').textContent; });
 nameForm.addEventListener('submit', e => {
   e.preventDefault(); const name=nameInput.value.trim();
   if (!/\p{L}/u.test(name)) { nameInput.setCustomValidity('Type your name.'); nameInput.reportValidity(); nameInput.focus(); return; }
   if(namePractice) {
-    if(name.toLocaleLowerCase()!==state.playerName.toLocaleLowerCase()) { nameFeedback.textContent='Copy your name above.'; nameFeedback.hidden=false; nameInput.focus(); return; }
+    if(!matchesCopy(nameInput.value,state.playerName)) { nameInput.focus(); nameCopy.showHint(); return; }
     namePractice=false; showNameForm(false); nameInput.value=''; tone(true); announce.textContent='Name practice complete.'; document.getElementById('task-name').focus(); hints.restart(); return;
   }
   setName(name); tone(true); renderNaming(true); unlockOnHome(); renderHome(); showNameForm(false); tabs.sync(); announce.textContent='Name saved. Pick apples tab is open.'; hints.restart();
@@ -65,7 +70,7 @@ for (const id of activities) {
     if(!beginPractice(id)) return;
     renderActivity(id,true); if(id==='harvest') resetScroll();
     tabs.sync(); hints.restart(); announce.textContent='Practice again. Your completed progress is saved.';
-    document.getElementById(id==='harvest'?'harvest-scroll':id==='naming'?'naming-input':'stop-basket').focus({preventScroll:true});
+    document.getElementById(id==='harvest'?'harvest-scroll':id==='naming'?'naming-input':id==='cooking'?'cooking-stage':'stop-basket').focus({preventScroll:true});
   });
   document.getElementById(`stop-${id}`).addEventListener('click',()=>{
     endPractice(id); renderActivity(id,true); tabs.sync(); hints.restart();
@@ -90,7 +95,7 @@ function showGame(fullscreen) {
 }
 function showPause() {
   if(!game.hidden) savedFocus=document.activeElement?.id==='fullscreen' ? null : document.activeElement;
-  fullscreenPlay=false; cancelDrag(); stopSpeech(); hints.pause();
+  fullscreenPlay=false; cancelDrag(); cancelCookingGesture(); stopSpeech(); hints.pause();
   game.hidden=true; launchScreen.hidden=false; launch.textContent=hasPlayed?'Resume':'Play Now';
   fsMessage.hidden=true; windowed.hidden=true; launch.focus();
 }

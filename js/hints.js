@@ -11,7 +11,7 @@ export function createHints(getTarget, delay = 6000) {
     const a=info.element.getBoundingClientRect(), b=info.dragTo.getBoundingClientRect();
     demo.style.setProperty('--sx',`${a.left+a.width/2}px`); demo.style.setProperty('--sy',`${a.top+a.height/2}px`);
     demo.style.setProperty('--dx',`${b.left+b.width/2-a.left-a.width/2}px`); demo.style.setProperty('--dy',`${b.top+b.height*.38-a.top-a.height/2}px`);
-    demo.style.setProperty('--apple-size',`${a.width}px`); trackpad.hidden=level<2; demo.hidden=false;
+    demo.style.setProperty('--apple-size',`${Math.min(a.width,120)}px`); demo.querySelector('.demo-apple img').src=info.demoImage || 'assets/apple.svg'; demo.querySelector('.demo-apple').hidden=!!info.cursorOnly; trackpad.querySelector('span').textContent=info.demoRelease || 'Release over the basket'; trackpad.hidden=level<2; demo.hidden=false;
   }
   function hide() {
     hint.hidden = true; demo.hidden=true;
