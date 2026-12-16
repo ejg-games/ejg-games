@@ -4,81 +4,138 @@
   <defs>
     <style>
       .st0 {
-        stroke-width: 5px;
+        fill: url(#linear-gradient1);
       }
 
       .st0, .st1, .st2, .st3 {
-        fill: none;
+        stroke-width: 8px;
       }
 
-      .st0, .st3 {
-        stroke: #a36d3b;
+      .st0, .st1, .st3 {
+        stroke: #6a4919;
       }
 
       .st4 {
+        stroke-width: 5px;
+      }
+
+      .st4, .st5, .st6, .st2 {
+        fill: none;
+      }
+
+      .st4, .st2 {
+        stroke: #a36d3b;
+      }
+
+      .st7 {
         fill: #8c5a34;
         stroke: #704826;
       }
 
-      .st4, .st5 {
+      .st7, .st8 {
         stroke-width: 6px;
       }
 
-      .st2 {
+      .st6 {
         stroke: #e5b579;
         stroke-linecap: round;
         stroke-width: 13px;
       }
 
-      .st6 {
+      .st9 {
+        fill: #9d6729;
+      }
+
+      .st1 {
         fill: url(#linear-gradient);
-        stroke: #6a4919;
       }
 
-      .st6, .st3 {
-        stroke-width: 8px;
-      }
-
-      .st5 {
+      .st8 {
         fill: #c38b50;
         stroke: #80542e;
       }
 
-      .st7 {
+      .st10 {
         display: none;
       }
 
-      .st8 {
+      .st11 {
+        fill: #815711;
+      }
+
+      .st3 {
+        fill: url(#New_Pattern_Swatch_1);
+      }
+
+      .st12 {
         clip-path: url(#clippath);
       }
 
-      .st9 {
+      .st13 {
         fill: #624129;
         stroke: #ac794a;
         stroke-width: 9px;
       }
     </style>
     <clipPath id="clippath">
-      <path class="st1" d="M35,129.44q205,85,410,0l-43,147q-162,44-324,0L35,129.44Z"/>
+      <path class="st5" d="M35,129.44q205,85,410,0l-43,147q-162,44-324,0L35,129.44Z"/>
     </clipPath>
     <linearGradient id="linear-gradient" x1="240" y1="310" x2="240" y2="77.11" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#4e2c0b"/>
       <stop offset="1" stop-color="#7b511b"/>
     </linearGradient>
+    <linearGradient id="linear-gradient1" x2="240" y2="108.77" xlink:href="#linear-gradient"/>
+    <pattern id="New_Pattern_Swatch_1" data-name="New Pattern Swatch 1" x="0" y="0" width="189.56" height="189.56" patternTransform="translate(-2163.8102 -1930.6257) scale(.7339)" patternUnits="userSpaceOnUse" viewBox="0 0 189.56 189.56">
+      <g>
+        <rect class="st5" width="189.56" height="189.56"/>
+        <g>
+          <rect class="st11" x="31.86" width="62.92" height="31.86"/>
+          <rect class="st11" width="31.86" height="31.86"/>
+          <rect class="st11" x="126.64" width="62.92" height="31.86"/>
+          <rect class="st11" x="94.78" width="31.86" height="31.86"/>
+          <rect class="st11" x="79.25" y="142.17" width="62.92" height="31.86"/>
+          <rect class="st11" x="47.39" y="142.17" width="31.86" height="31.86"/>
+          <rect class="st11" x="142.17" y="142.17" width="47.39" height="31.86"/>
+          <rect class="st11" x="31.86" y="94.78" width="62.92" height="31.86"/>
+          <rect class="st11" y="94.78" width="31.86" height="31.86"/>
+          <rect class="st11" x="126.64" y="94.78" width="62.92" height="31.86"/>
+          <rect class="st11" x="94.78" y="94.78" width="31.86" height="31.86"/>
+          <rect class="st11" x="79.25" y="47.39" width="62.92" height="31.86"/>
+          <rect class="st11" x="47.39" y="47.39" width="31.86" height="31.86"/>
+          <rect class="st11" x="142.17" y="47.39" width="47.39" height="31.86"/>
+        </g>
+        <g>
+          <rect class="st11" y="47.39" width="47.39" height="31.86"/>
+          <rect class="st9" width="31.86" height="47.39"/>
+          <rect class="st11" y="142.17" width="47.39" height="31.86"/>
+          <rect class="st9" y="79.25" width="31.86" height="62.92"/>
+          <rect class="st9" y="174.03" width="31.86" height="15.53"/>
+          <rect class="st9" x="142.17" y="31.86" width="31.86" height="62.92"/>
+          <rect class="st9" x="142.17" y="126.64" width="31.86" height="62.92"/>
+          <rect class="st9" x="94.78" width="31.86" height="47.39"/>
+          <rect class="st9" x="94.78" y="79.25" width="31.86" height="62.92"/>
+          <rect class="st9" x="94.78" y="174.03" width="31.86" height="15.53"/>
+          <rect class="st9" x="47.39" y="31.86" width="31.86" height="62.92"/>
+          <rect class="st9" x="47.39" y="126.64" width="31.86" height="62.92"/>
+        </g>
+      </g>
+    </pattern>
   </defs>
-  <g id="Layer_1" class="st7">
-    <path class="st4" d="M35,127q205-64,410,0l-43,150q-162,44-324,0L35,127Z"/>
-    <ellipse class="st9" cx="240" cy="130" rx="205" ry="48"/>
+  <g id="Layer_1" class="st10">
+    <path class="st7" d="M35,127q205-64,410,0l-43,150q-162,44-324,0L35,127Z"/>
+    <ellipse class="st13" cx="240" cy="130" rx="205" ry="48"/>
   </g>
   <g id="Layer_2">
-    <path class="st5" d="M35,129.44q205,85,410,0l-43,147q-162,44-324,0L35,129.44Z"/>
-    <g class="st8">
+    <path class="st8" d="M35,129.44q205,85,410,0l-43,147q-162,44-324,0L35,129.44Z"/>
+    <g class="st12">
       <g>
-        <path class="st3" d="M20,180.44q220,89,440,0M20,213.44q220,86,440,0M20,245.44q220,87,440,0"/>
-        <path class="st0" d="M90,129.44l40,177M156,142.44l22,174M213,145.44l8,180M252,145.44l-8,180M287,145.44l-22,180M326,142.44l-40,177"/>
+        <path class="st2" d="M20,180.44q220,89,440,0M20,213.44q220,86,440,0M20,245.44q220,87,440,0"/>
+        <path class="st4" d="M90,129.44l40,177M156,142.44l22,174M213,145.44l8,180M252,145.44l-8,180M287,145.44l-22,180M326,142.44l-40,177"/>
       </g>
     </g>
-    <path class="st2" d="M35,129.44q205,85,410,0"/>
-    <path class="st6" d="M340.68,310h-201.36c-43.51,0-81.53-29.39-92.5-71.5L15.97,120.05c-1.24-4.78,1.56-9.47,5.96-10.9,1.3-.42,2.7-.46,4.05-.26l142.83-25.48c47.09-8.4,95.29-8.4,142.38,0l142.83,25.48c1.35-.2,2.75-.16,4.05.26,4.4,1.43,7.2,6.12,5.96,10.9l-30.85,118.45C422.21,280.61,384.19,310,340.68,310Z"/>
+    <path class="st6" d="M35,129.44q205,85,410,0"/>
+    <path class="st1" d="M340.68,310h-201.36c-43.51,0-81.53-29.39-92.5-71.5L15.97,120.05c-1.24-4.78,1.56-9.47,5.96-10.9,1.3-.42,2.7-.46,4.05-.26l142.83-25.48c47.09-8.4,95.29-8.4,142.38,0l142.83,25.48c1.35-.2,2.75-.16,4.05.26,4.4,1.43,7.2,6.12,5.96,10.9l-30.85,118.45C422.21,280.61,384.19,310,340.68,310Z"/>
+    <path class="st0" d="M340.68,310h-201.36c-43.51,0-81.53-29.39-92.5-71.5L15.97,120.05c-1.24-4.78,1.56-9.47,5.96-10.9,1.3-.42,2.7-.46,4.05-.26l168.69,25.08c30.06,4.47,60.6,4.47,90.66,0l168.69-25.08c1.35-.2,2.75-.16,4.05.26,4.4,1.43,7.2,6.12,5.96,10.9l-30.85,118.45C422.21,280.61,384.19,310,340.68,310Z"/>
+    <path class="st3" d="M340.68,310h-201.36c-43.51,0-81.53-29.39-92.5-71.5L15.97,120.05c-1.24-4.78,1.56-9.47,5.96-10.9,1.3-.42,2.7-.46,4.05-.26l168.69,25.08c30.06,4.47,60.6,4.47,90.66,0l168.69-25.08c1.35-.2,2.75-.16,4.05.26,4.4,1.43,7.2,6.12,5.96,10.9l-30.85,118.45C422.21,280.61,384.19,310,340.68,310Z"/>
   </g>
 </svg>
