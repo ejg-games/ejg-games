@@ -57,7 +57,7 @@ progress { width: clamp(70px, 13vw, 150px); height: 12px; accent-color: #627a4c;
 .apple-button.picked { pointer-events: none; animation: fall .48s ease-in forwards; }
 @keyframes fall { to { transform: translate(-50%, 160px) rotate(30deg); opacity: 0; } }
 .ground-message { text-align: center; color: #344a32; font-size: 14px; }
-.hint { position: fixed; bottom: 0; z-index: 10; display: flex; align-items: center; gap: 8px; background: #fff4c8; border: 2px solid #aa7928; border-radius: 12px; padding: 7px 12px; color: #5a3a13; font-weight: 700; font-size: 15px; pointer-events: none; box-shadow: 0 4px 12px #3a2e1825; max-width: calc(100vw - 20px); }
+.hint { position: fixed; z-index: 10; display: flex; align-items: center; gap: 8px; background: #fff4c8; border: 2px solid #aa7928; border-radius: 12px; padding: 7px 12px; color: #5a3a13; font-weight: 700; font-size: 15px; pointer-events: none; box-shadow: 0 4px 12px #3a2e1825; max-width: calc(100vw - 20px); }
 #hint-arrow { font-size: 31px; line-height: 1; animation: nudge 1s ease-in-out infinite alternate; }
 .hint-target { outline: 3px dashed #dc9c2e !important; outline-offset: -2px; }
 @keyframes nudge { to { transform: scale(1.15); } }
