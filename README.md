@@ -11,7 +11,7 @@ The initial screen contains only Play Now. Its click requests browser fullscreen
 1. Home: enter a first name or nickname in the centered overlay on the task list. Initial capitalization is not enforced.
 2. Pick apples: scroll and click all ten. Return Home to unlock Fill basket.
 3. Fill basket: drag all ten apples into the basket. Return Home to unlock Name orchard.
-4. Name orchard: type the name with capital initials, then copy the full possessive orchard name (e.g. Emily Smith's Apple Orchard). The keyboard hint explains Shift and the unshifted apostrophe key. The game checks the text, not the physical key sequence, so Caps Lock and accessibility alternatives remain possible. Names without uppercase/lowercase distinctions can be entered unchanged. Hyphenated and space-separated names receive initial-letter guidance; intentional internal capitalization is preserved. The completed sign appears on Home.
+4. Name orchard: type the name with capital initials, then copy the full possessive orchard name (e.g. Emily Smith's Apple Orchard!). Visual keycaps demonstrate Shift, the unshifted apostrophe key, and Shift + 1 for the exclamation mark. The game checks the text, not the physical key sequence, so Caps Lock and accessibility alternatives remain possible. Names without uppercase/lowercase distinctions can be entered unchanged. Hyphenated and space-separated names receive initial-letter guidance; intentional internal capitalization is preserved. The completed sign appears on Home.
 5. Completed tasks can be reopened or closed; they remain complete. All four core tasks are visible from the beginning, including locked ones. The optional pie game is not implemented.
 6. Completed activity screens offer Play again. Replays use temporary activity-specific data, so checklist checks, unlocked tabs, collected apples and the orchard sign remain unchanged. Done practicing returns to the completed screen. Replays survive switching tabs or pausing, but not a page reload. Selecting Type your name again practices copying the existing name, case-insensitively, rather than changing it or clearing progress.
 
@@ -39,3 +39,67 @@ Updated in v0.4: index.html, styles.css, js/game.js (launch and replay lifecycle
 
 ## Testing
 All JavaScript files pass Node syntax checks. Chromium tests used an inline equivalent of the modules because hosted navigation was blocked by environment policy. Passed: actual fullscreen API entry/exit, pause/resume during harvesting, external fullscreen exit, denied-fullscreen fallback, complete initial game, all four replays (including name-entry practice), preserving the orchard/checklist, switching tabs mid-replay, cancelling replay, closing/reopening tabs, and reset. Screenshots inspected at 1366 x 768. Hosted ES module loading, real browser storage persistence, audio output, and managed Chromebook fullscreen behavior remain to be verified on your deployment.
+
+## Version 0.5 — optional apple pie kitchen
+
+After naming the orchard, return to Home to unlock the bonus Make pie tab. The
+original four tasks remain unchanged. The six recipe stages teach:
+
+1. Cut an apple by holding and tracing three forgiving vertical guides.
+2. Double-click sugar, cinnamon and starch, then type each ingredient and add it.
+3. Hold the spoon for two seconds to mix the filling.
+4. Drag the bowl onto the crust (release within its highlighted drop zone).
+5. Trace three more guides to cut vents in the top crust.
+6. Enter 375 and 45, using Tab to move between the fields, then click Bake.
+
+The baking step is simulated and completes immediately, not a real cooking timer.
+Keyboard alternatives are available for pointer gestures: focus and Enter/Space
+on the cut starts, ingredient buttons and bowl; hold Space on the spoon (Enter
+is an alternative). Tab navigation and capitalization input are not strictly
+required for the recipe; the game validates the typed values.
+
+The six completed recipe stages persist through reloads within the same browser
+session, subject to storage availability. Partial cuts, ingredient entries, and
+other in-stage work persist when switching tabs or pausing but are not saved
+across a reload. Active pointer gestures are cancelled when leaving the tab or
+pausing. Replay uses separate temporary state; the orchard and original recipe
+completion are unchanged. No network calls are needed for the game assets.
+
+### New replaceable artwork (transparent SVG or equivalent PNG)
+
+Keep filenames and aspect ratios; if switching to PNG, change references in
+index.html, js/cooking.js and js/hints.js as applicable. All artwork is local.
+
+| File | ViewBox / dimensions | Notes |
+| --- | --- | --- |
+| board.svg | 640 x 420 | Top-down cutting board, no apple or cutting marks |
+| sugar.svg | 180 x 260 | Sugar package |
+| cinnamon.svg | 120 x 220 | Cinnamon jar |
+| starch.svg | 180 x 260 | Starch package |
+| bowl.svg | 480 x 320 | Bowl with apple filling, no spoon |
+| spoon.svg | 120 x 360 | Vertical wooden spoon, handle at top |
+| crust.svg | 480 x 480 | Top-down circular crust, no vents |
+| pie.svg | 480 x 480 | Finished pie with vents |
+| oven.svg | 800 x 800 | Front-view oven |
+
+The existing apple.svg is reused on the board. CSS and HTML produce the cut
+lines, slice spacing, stirring movement, pouring ghost, and oven input fields.
+
+Deploy all files together to avoid stale HTML/CSS/JS mismatches. Do not create a
+new GitHub Actions workflow; use your existing GitHub Pages setup. If the browser
+shows old styling, hard-refresh once the latest Pages deployment succeeds.
+
+## Guided typing update
+
+The copy fields use a real text input with a visual overlay: pale target characters, dark green matching characters, red underlined mismatches, and a yellow next-character marker. The first name entry is still free typing; name replay and orchard naming are guided. In the cooking version, ingredient names and oven numbers are also guided. Copy tasks now require exact text (including capitalization and spaces), with Unicode canonical equivalence. Students can edit with Backspace, arrows, or ordinary selection; they still submit with OK/Add/Bake. No additional art or libraries are needed.
+
+
+## Version 0.5.2 — visual keyboard tips
+Copy fields show physical-key illustrations instead of written error messages.
+Red input remains editable; keycaps guide students to the expected key, with
+Shift combinations for capital letters and shifted symbols. Apostrophe uses
+the unshifted quote key; the orchard name now ends in ! (Shift + 1). Keycaps
+assume a US Chromebook keyboard. They are hints, not on-screen typing buttons.
+Existing completed signs and checklist progress are preserved; replay naming
+or start a new orchard to practice the new punctuation. Reduced-motion settings
+disable pulsing. No new assets or dependencies are needed.
